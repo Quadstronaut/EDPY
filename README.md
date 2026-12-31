@@ -5,7 +5,7 @@
 **Out-of-game Python utilities for Elite: Dangerous** — monitoring, diagnostics, and notifications.
 
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white&style=flat-square)](https://www.python.org/)
-[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-informational?logo=windows&logoColor=white&style=flat-square)](https://github.com/Quadstronaut/EDPY)
+[![Platform](https://img.shields.io/badge/Platform-mostly%20Windows-informational?logo=windows&logoColor=white&style=flat-square)](https://github.com/Quadstronaut/EDPY)
 [![Last Commit](https://img.shields.io/github/last-commit/Quadstronaut/EDPY?style=flat-square)](https://github.com/Quadstronaut/EDPY/commits/master)
 [![Repo Size](https://img.shields.io/github/repo-size/Quadstronaut/EDPY?style=flat-square)](https://github.com/Quadstronaut/EDPY)
 [![Top Language](https://img.shields.io/github/languages/top/Quadstronaut/EDPY?style=flat-square)](https://github.com/Quadstronaut/EDPY)
@@ -30,13 +30,13 @@
 
 | Folder | Script(s) | What it does | Platform |
 |---|---|---|---|
-| `LogTail/` | `logtail.py` | Watches Odyssey journal files in real time; counts every event type and persists counts across sessions. Alerts loudly if `RAXXLA` ever appears in a journal line. | Windows / Linux / macOS |
+| `LogTail/` | `logtail.py` | Watches Odyssey journal files in real time; counts every event type and saves the counts when you stop it. Alerts loudly if `RAXXLA` ever appears in a journal line. | Windows (it needs `%APPDATA%`) |
 | `Rackham_Wine/` | `rackham_wine.py` + `wrapper_rackham_wine.sh` | Headless Selenium scraper for the Wine sell price at Rackham's Peak (via inara.cz). Fires a Discord webhook notification when the price crosses a configurable threshold; maintains a rolling 365-day price history. Designed to run as a cron job on a remote Linux host. | Linux (cron) |
 | `InputTesting/` | `debug_inputs.py` | Interactive diagnostic tool — tests four distinct Windows input methods (`pydirectinput`, `pyautogui`, `win32api.keybd_event`, `win32api.PostMessage`) for sending a held <kbd>Numpad +</kbd> key to the Elite Dangerous window. Useful for verifying which method the game client accepts. | Windows only |
 | `WindowTitles/` | `constrained_windowtitles.py` | Enumerates all top-level windows, finds `EliteDangerous64.exe` by process name (not window title), and polls its window title every 3 seconds using pywin32. | Windows only |
-| `WindowTitles/` | `pygetwindow_windowtitles.py` | Alternative window-title poller using psutil + pygetwindow; polls every 0.5 s. | Windows only |
+| `WindowTitles/` | `pygetwindow_windowtitles.py` | Window-title poller using psutil + pygetwindow, every 0.5 s. **Broken:** when the game is running it prints an error instead of the title. | Windows only |
 | `WindowTitles/` | `rich_windowtitles.py` | Process monitor that searches all running processes for a user-supplied string and renders results in a Rich table refreshing every 0.5 s. Window title column is a placeholder (`"Available"`) — not yet implemented. | Windows / Linux / macOS |
-| `audio_listener/` | `audio_listener.py` | Polls Windows audio sessions (via pycaw) to detect whether specified Elite Dangerous client windows have active audio output. Exits with code `0` and prints `TRUE` when all configured windows are producing audio. | Windows only |
+| `audio_listener/` | `audio_listener.py` | Meant to print `TRUE` and exit once every configured Elite Dangerous client window has active audio. **Broken as committed:** it lacks two imports and loops without output. See the [wiki](https://github.com/Quadstronaut/EDPY/wiki/Audio-Listener). | Windows only |
 
 ```mermaid
 graph TD
@@ -67,7 +67,7 @@ graph TD
 ## 📦 Requirements
 
 > [!TIP]
-> Each script lists its own `pip install` requirements at the top of the file. Install per-script as needed — no single `requirements.txt` is provided.
+> `logtail.py`, `debug_inputs.py` and `audio_listener.py` name their `pip install` line at the top of the file. For the rest use the table below. There is no `requirements.txt`.
 
 **Python 3.9+ recommended.**
 
@@ -104,4 +104,4 @@ The price threshold (`PRICE_THRESHOLD`), inara.cz URL (`INARA_URL`), and price h
 
 ## 📄 License
 
-MIT — see individual file headers where present. Author: Quadstronaut ([Quadstronaut](https://github.com/Quadstronaut)).
+MIT. The repository has no `LICENSE` file. Author: [Quadstronaut](https://github.com/Quadstronaut).
