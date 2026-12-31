@@ -18,21 +18,21 @@ The main component of the Grapevine System is the `rackham_wine.py` module. It u
 
 ### Grapevine Deployment Wrapper: `wrapper_rackham_wine.sh` ⚙️
 
-This is the boot-time executable for the Grapevine System. The `wrapper_rackham_wine.sh` script is a critical component for deploying the main module as a scheduled background task. It ensures the module runs securely and efficiently on a remote host.
+`wrapper_rackham_wine.sh` runs the main module as a scheduled (cron) task on a remote host. Edit its placeholder paths (`/foo/bar/...`) before use.
 
 * **Virtual Operating Environment**: The script uses `xvfb-run` to create a virtual, "headless" display. This is a crucial security measure and a technical necessity for the secure data-scavenging agent to run correctly within a timed-deployment routine.
-* **Dependency Management**: It activates the correct Python virtual environment, guaranteeing all required dependencies are met before executing the main module.
-* **Error Logging**: The wrapper includes robust error handling and logging, writing all output to a dedicated log file to assist with diagnostics and troubleshooting.
+* **Interpreter**: It calls `/usr/bin/python3`. It does not activate a virtual environment.
+* **Logging**: The wrapper appends all output to `crontab.log` in the script folder.
 
 ---
 
 ### Configuration File: `.env` 📜
 
-The `.env` file is the central hub for configuring the Grapevine System's operational parameters. All sensitive information and configurable thresholds are stored here to keep them separate from the main codebase, ensuring both security and ease of use.
+The `.env` file holds one setting, the Discord webhook URL. Keep it out of git.
 
-* **Secure API Keys**: This file holds the Discord webhook URL, allowing the system to send encrypted comms bursts to your personal datapad.
-* **Custom Thresholds**: You can set the price threshold that triggers a notification, allowing you to tailor the system to your specific trading strategy.
-* **Runtime Variables**: The `.env` file can also store other runtime variables, such as the specific `inara.cz` URL to monitor, making the system highly flexible.
+* **`RACKHAM_WEBHOOK`**: the Discord webhook that receives the alert.
+
+The price threshold, the `inara.cz` URL and the path of the history file are constants at the top of `rackham_wine.py`. Edit them there.
 
 ---
 
